@@ -56,12 +56,16 @@ class HomePage extends StatelessWidget {
                   Row(
                     children: [
                       IconButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          Navigator.pushNamed(context, '/location');
+                        },
                         icon: const Icon(Icons.map_outlined, color: Colors.white54, size: 21),
                       ),
                       const SizedBox(width: 20),
                       IconButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          Navigator.pushNamed(context, '/setting');
+                        },
                         icon: const Icon(Icons.settings_outlined, color: Colors.white54, size: 21),
                       ),
                     ],
@@ -73,53 +77,63 @@ class HomePage extends StatelessWidget {
               Text('in sync', style: SmallGreyTextStyle),
               const SizedBox(height: 30),
 
-              Text('Friday, 25 December 2020', style: MiddleGreyTextStyle),
-              const SizedBox(height: 20),
-
-              RichText(
-                text: TextSpan(
+              InkWell(
+                onTap: () {
+                  Navigator.pushNamed(context, '/details');
+                },
+                child: Column(
                   children: [
-                    TextSpan(text: '22', style: TempTextStyle),
-                    TextSpan(
-                      text: '°C',
-                      style: TempTextStyle.copyWith(
-                        fontSize: 40,
-                        fontWeight: FontWeight.normal,
-                        color: Colors.white,
+                    Text('Friday, 25 December 2020', style: MiddleGreyTextStyle),
+                    const SizedBox(height: 20),
+
+                    RichText(
+                      text: TextSpan(
+                        children: [
+                          TextSpan(text: '22', style: TempTextStyle),
+                          TextSpan(
+                            text: '°C',
+                            style: TempTextStyle.copyWith(
+                              fontSize: 40,
+                              fontWeight: FontWeight.normal,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ],
                       ),
+                    ),
+                    const SizedBox(height: 20),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Row(
+                          children: [
+                            SvgPicture.asset(
+                              'assets/icons/Down Arrow.svg',
+                              width: 21,
+                              height: 21,
+                              colorFilter: const ColorFilter.mode(Colors.white54, BlendMode.srcIn),
+                            ),
+                            Text('16°C', style: MiddleGreyTextStyle),
+                          ],
+                        ),
+                        const SizedBox(width: 20),
+                        Row(
+                          children: [
+                            SvgPicture.asset(
+                              'assets/icons/Up Arrow.svg',
+                              width: 21,
+                              height: 21,
+                              colorFilter: const ColorFilter.mode(Colors.white54, BlendMode.srcIn),
+                            ),
+                            Text('26°C', style: MiddleGreyTextStyle),
+                          ],
+                        ),
+                      ],
                     ),
                   ],
                 ),
               ),
-              const SizedBox(height: 20),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Row(
-                    children: [
-                      SvgPicture.asset(
-                        'assets/icons/Down Arrow.svg',
-                        width: 21,
-                        height: 21,
-                        colorFilter: const ColorFilter.mode(Colors.white54, BlendMode.srcIn),
-                      ),
-                      Text('16°C', style: MiddleGreyTextStyle),
-                    ],
-                  ),
-                  const SizedBox(width: 20),
-                  Row(
-                    children: [
-                      SvgPicture.asset(
-                        'assets/icons/Up Arrow.svg',
-                        width: 21,
-                        height: 21,
-                        colorFilter: const ColorFilter.mode(Colors.white54, BlendMode.srcIn),
-                      ),
-                      Text('26°C', style: MiddleGreyTextStyle),
-                    ],
-                  ),
-                ],
-              ),
+
               const SizedBox(height: 50),
               Center(
                 child: SvgPicture.asset(

@@ -65,24 +65,29 @@ class ForecastPage extends StatelessWidget {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Mumbai', style: CityTextStyle),
+                      InkWell(
+                        onTap: () {
+                          Navigator.pushNamed(context, '/home');
+                        },
+                        child: Text('Mumbai', style: CityTextStyle),
+                      ),
                       Text('Current Location', style: SmallGreyTextStyle),
                     ],
                   ),
                   Row(
                     children: [
                       IconButton(
-                        onPressed: () {},
-                        icon: const Icon(
-                            Icons.map_outlined, color: Colors.white54,
-                            size: 21),
+                        onPressed: () {
+                          Navigator.pushNamed(context, '/location');
+                        },
+                        icon: const Icon(Icons.map_outlined, color: Colors.white54, size: 21),
                       ),
                       const SizedBox(width: 20),
                       IconButton(
-                        onPressed: () {},
-                        icon: const Icon(
-                            Icons.settings_outlined, color: Colors.white54,
-                            size: 21),
+                        onPressed: () {
+                          Navigator.pushNamed(context, '/setting');
+                        },
+                        icon: const Icon(Icons.settings_outlined, color: Colors.white54, size: 21),
                       ),
                     ],
                   ),

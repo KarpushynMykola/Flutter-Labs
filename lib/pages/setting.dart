@@ -41,7 +41,9 @@ class SettingPage extends StatelessWidget {
                   Row (
                     children: [
                       IconButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          Navigator.pop(context);
+                        },
                         icon: const Icon(Icons.arrow_back_ios, color: Colors.grey, size: 21),
                       ),
                       Text("Setting", style: GreatGreyTextStyle,)

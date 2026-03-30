@@ -21,12 +21,15 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.white),
         useMaterial3: true,
       ),
-      //home: const SplashPage(),
-      //home: const HomePage(),
-      //home: const DetailsPage(),
-      //home: const ForecastPage(),
-      //home: const LocationPage(),
-      //home: const SettingPage()
+      initialRoute: '/',
+      routes: {
+        '/': (context) => const SplashPage(),
+        '/home': (context) => const HomePage(),
+        '/details': (context) => const DetailsPage(),
+        '/forecast': (context) => const ForecastPage(),
+        '/location': (context) => const LocationPage(),
+        '/setting': (context) => const SettingPage(),
+      },
     );
   }
 }
